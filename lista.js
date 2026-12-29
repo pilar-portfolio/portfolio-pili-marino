@@ -41,6 +41,7 @@ function filtrar(f){
   its.forEach(e=>{e.style.display=ok(e)?'':'none'});ScrollTrigger.refresh();
 }
 $$('.filtros button').forEach(b=>b.addEventListener('click',()=>filtrar(b.dataset.f)));
+$('.bajar').addEventListener('click',e=>{e.preventDefault();const y=$('#lista').getBoundingClientRect().top+scrollY-84;scrollTo({top:y,behavior:reduce?'auto':'smooth'})});
 montarLista();
 
 /* ---------- mosaico: 3 filas que se deslizan en sentidos opuestos y cuyas fotos van cambiando ---------- */
