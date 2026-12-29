@@ -2,7 +2,7 @@
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const split=t=>t.split(' ').map(w=>`<span class="w">${[...w].map(x=>`<i>${x}</i>`).join('')}</span>`).join(' ');
-$('#smt').innerHTML=split('Hola,')+'<span class="mbr"></span> <span class="sub-r" style="white-space:nowrap">'+split('soy Pili').replace('</span> <span','</span>&nbsp;<span')+'</span>';
+$('#smt').innerHTML=split('Hola,')+'<span class="mbr"></span> <span class="sub-r" style="white-space:nowrap">'+split('soy Pilar').replace('</span> <span','</span>&nbsp;<span')+'</span>';
 const FOTOS={grafico:'assets/foto-grafico.webp',multimedial:'assets/foto-multimedial.webp',antonio:'assets/proy-antonio-gonzalez.webp',jaen:'assets/foto-jaen.webp',cfb:'assets/proy-casa-fernandez-blanco.webp',pinta:'assets/proy-pinta.webp'};
 const pasos=$$('.sm-paso'),fa=$('#fa'),fb=$('#fb'),forma=$('#smf');
 let actual=-1,frente='a',fotoAct='grafico';
