@@ -1,0 +1,36 @@
+/* Proyectos: mosaico de 3 filas + lista de tarjetas (todo bajo .pl para no pisar los detalles) */
+.pl .mosaico{position:relative;height:calc(100svh - 76px - clamp(70px,12svh,120px));min-height:400px;overflow:hidden;--g:clamp(5px,.6vw,9px)}
+.pl .filas{position:absolute;inset:0;display:grid;grid-template-rows:repeat(3,minmax(0,1fr));gap:var(--g)}
+.pl .fila{position:relative;overflow:hidden}
+.pl .pista{display:flex;gap:var(--g);height:100%;width:max-content;will-change:transform}
+.pl .t{position:relative;flex:none;height:100%;overflow:hidden;border-radius:clamp(3px,.4vw,6px);background:#222}
+.pl .t a{position:absolute;inset:0;display:block}
+.pl .t img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:scale .8s cubic-bezier(.2,.8,.2,1)}
+.pl .t:hover img{scale:1.05}
+.pl .t .n{position:absolute;left:10px;top:10px;z-index:3;padding:5px 11px;border-radius:99px;font:600 13px "Instrument Sans",sans-serif;color:var(--tinta);background:var(--p,var(--rosa));opacity:0;translate:0 -6px;transition:.35s}
+.pl .t:hover .n{opacity:1;translate:0}
+.pl .big{position:absolute;z-index:5;left:calc(var(--lado) - .04em);bottom:clamp(8px,1.6vw,24px);margin:0;font-size:clamp(48px,9vw,160px);font-weight:600;letter-spacing:-.06em;line-height:1;color:#fff;pointer-events:none}
+.pl .big .w{display:inline-block;overflow:hidden;vertical-align:top;padding:.08em .06em .22em;margin:-.08em -.06em -.22em}
+.pl .big i{display:inline-block;font-style:normal}
+.pl .bajar{position:absolute;z-index:6;right:var(--lado);bottom:clamp(14px,2.6vw,34px);display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:99px;background:var(--rosa);color:var(--tinta);font:600 16px "Instrument Sans",sans-serif;text-decoration:none;transition:translate .3s,background .3s}
+.pl .bajar:hover{translate:0 -4px;background:var(--menta)}
+.pl .mosaico::after{content:"";position:absolute;inset:0;z-index:4;pointer-events:none;background:linear-gradient(to top,#121312d9 0%,#121312a6 28%,#12131259 60%,#12131240 100%)}
+.pl .big{font-family:"Bricolage Grotesque",system-ui,sans-serif}
+.pl .lista{position:relative;z-index:1;padding:clamp(28px,3.4vw,50px) clamp(20px,6vw,90px) clamp(80px,10vw,160px)}
+.pl .cabl{display:flex;justify-content:flex-end;margin-bottom:clamp(18px,2.4vw,32px)}
+.pl .filtros{display:flex;flex-wrap:wrap;gap:8px}
+.pl .filtros button{color:var(--papel);font:600 16px "Instrument Sans",sans-serif;min-height:44px;padding:0 22px;border:2px solid #fff4;border-radius:99px;background:transparent;cursor:pointer;transition:transform .25s,background .25s,color .25s,border-color .25s}
+.pl .filtros button:hover{transform:translateY(-3px)}
+.pl .filtros [data-f=todos]{--c:#fff}.pl .filtros [data-f=grafico]{--c:var(--rosa)}.pl .filtros [data-f=multimedia]{--c:var(--menta)}
+.pl .filtros button:hover{border-color:var(--c)}.pl .filtros [aria-pressed=true]{background:var(--c);color:var(--tinta);border-color:var(--c)}
+.pl .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(22px,2.6vw,40px) clamp(12px,1.6vw,22px);align-items:start}
+.pl .it a{display:block;text-decoration:none;color:inherit}
+.pl .it .im{position:relative;border-radius:clamp(8px,1vw,14px);overflow:hidden;aspect-ratio:5/6;background:#222}
+.pl .it .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pl .fo{display:flex;justify-content:space-between;align-items:center;gap:8px 12px;flex-wrap:wrap;margin-top:12px}
+.pl .fo b{display:block;font:600 clamp(17px,1.5vw,22px)/1.1 "Bricolage Grotesque",sans-serif;letter-spacing:-.03em}
+.pl .pls{display:flex;gap:6px;flex-wrap:wrap}
+.pl .pill{display:inline-block;font:600 12px/1 "Instrument Sans",sans-serif;padding:5px 10px;border-radius:99px;color:var(--tinta);background:var(--rosa)}
+.pl .pill.m{background:var(--menta)}
+.pl .it .de{display:block;margin:4px 0 0;color:#a9a597;font-size:14px}
+@media(max-width:800px){.pl .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 12px}}

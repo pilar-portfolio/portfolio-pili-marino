@@ -1,0 +1,10 @@
+/* Cabecera idéntica en todas las páginas: misma altura, tipografía y posición */
+html{scrollbar-gutter:stable}
+header,.cab{position:sticky;top:0;z-index:60;display:flex;align-items:center;justify-content:space-between;height:76px;box-sizing:border-box;padding:14px var(--lado);background:var(--tinta)}
+header .logo,.cab .logo{display:flex;align-items:center;min-height:44px;font:600 20px/1.5 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.03em;text-decoration:none;color:var(--papel)}
+header nav,.cab .nav{display:flex;align-items:center;gap:clamp(16px,2.4vw,36px)}
+header nav a:not(.boton):not(.btn-c),.cab .nav a:not(.btn-c){padding:10px 0;font:400 17px/1.5 "Instrument Sans",system-ui,sans-serif;color:var(--papel);text-decoration:none;background:linear-gradient(var(--papel),var(--papel)) 0 80%/0 2px no-repeat;transition:background-size .3s}
+header nav a:not(.boton):not(.btn-c):hover,.cab .nav a:not(.btn-c):hover{background-size:100% 2px;text-decoration:none}
+header nav .boton,.cab .nav .btn-c{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border:2px solid var(--papel);border-radius:99px;background:var(--papel);color:var(--tinta)!important;font:600 17px/1 "Instrument Sans",system-ui,sans-serif;text-decoration:none;transition:background .25s,border-color .25s}
+header nav .boton:hover,.cab .nav .btn-c:hover{background:var(--rosa);border-color:var(--rosa)}
+@media(max-width:700px){header nav,.cab .nav{display:none!important}.hbg{display:block}}

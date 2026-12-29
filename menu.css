@@ -1,0 +1,26 @@
+/* Menú de celular: tres rayitas + pantalla completa con animación */
+.hbg{display:none;position:relative;width:48px;height:48px;padding:0;border:2px solid var(--papel);border-radius:50%;background:none;color:var(--papel);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.hbg i{position:absolute;left:12px;right:12px;height:2.5px;border-radius:2px;background:currentColor;transition:transform .5s cubic-bezier(.7,0,.2,1),opacity .25s,top .5s cubic-bezier(.7,0,.2,1)}
+.hbg i:nth-child(1){top:14px}.hbg i:nth-child(2){top:21px}.hbg i:nth-child(3){top:28px}
+html.menu-on .hbg{border-color:var(--tinta);color:var(--tinta)}
+html.menu-on .hbg i:nth-child(1){top:21px;transform:rotate(45deg)}
+html.menu-on .hbg i:nth-child(2){opacity:0;transform:scaleX(.2)}
+html.menu-on .hbg i:nth-child(3){top:21px;transform:rotate(-45deg)}
+.mov{position:fixed;inset:0;z-index:59;display:none;background:var(--rosa);color:var(--tinta);overflow:hidden;clip-path:circle(0 at calc(100% - 44px) 40px)}
+.mov.on{display:block}
+.mov ul{list-style:none;margin:0;padding:96px var(--lado) 40px;height:100%;display:flex;flex-direction:column;justify-content:center;gap:2px;position:relative;z-index:2}
+.mov li{overflow:hidden;padding:.04em 0 .14em}
+.mov a{display:inline-block;font:600 clamp(50px,15vw,84px)/1 "Bricolage Grotesque",sans-serif;letter-spacing:-.045em;text-decoration:none;color:var(--tinta);transform-origin:0 100%}
+.mov a[aria-current]{text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:.1em}
+.mov a.cta{margin-top:16px;padding:.18em .5em .26em;border-radius:99px;background:var(--tinta);color:var(--papel);font-size:clamp(30px,9vw,46px)}
+.mov .f{position:absolute;z-index:1;pointer-events:none}
+.mov .m1{width:62vw;right:-18vw;bottom:-10vw}
+.mov .m2{width:34vw;left:-8vw;top:16vh}
+html.menu-on{overflow:hidden}
+html.menu-on header,html.menu-on .cab{background:transparent!important;color:var(--tinta)}
+html.menu-on header .logo,html.menu-on .cab .logo{color:var(--tinta)}
+@media(max-width:700px){
+  .hbg{display:block}
+  header nav,.cab .nav{display:none!important}
+  #menu{display:none!important}
+}

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<title>Pili Marino</title>
+<meta name="claude:search" content="Página de inicio de un portfolio de diseño gráfico y multimedial, en español. Fondo oscuro, títulos grandes con cursiva y unas pocas formas de colores con degradé y grano como acento. Tiene presentación con foto, accesos por disciplina, grilla de proyectos con filtro y formulario de contacto.">
+<meta name="description" content="Portfolio de Pili Marino, diseñadora gráfica y multimedial en Buenos Aires.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preload" href="assets/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilos.css?v=3">
+<link rel="stylesheet" href="menu.css">
+<link rel="stylesheet" href="cabecera.css?v=1">
+</head>
+<body>
+<a class="saltar" href="#contenido">Ir al contenido</a>
+
+<header>
+  <a class="logo" href="#inicio">Pili Marino</a>
+  <nav id="nav">
+    <a href="#inicio">Inicio</a>
+    <a href="proyectos.html#/proyectos">Proyectos</a>
+    <a href="sobre-mi.html">Sobre mí</a>
+    <a class="boton" href="#contacto">Contactame</a>
+  </nav>
+</header>
+
+<main id="contenido">
+  <section class="hero" id="inicio">
+    <div class="texto">
+      <h1>Bienvenidos a mi mundo <span class="resalte">creativo</span></h1>
+      <div class="intro" id="sobre-mi">
+        <p>Soy diseñadora gráfica y multimedial: trabajo en identidad visual, redes, editorial y UX/UI, y disfruto el momento en que una idea empieza a tomar forma.</p>
+        <div class="acciones">
+          <a class="boton" href="#proyectos">Ver proyectos</a>
+          <a class="boton linea" href="#contacto">Contactame</a>
+        </div>
+      </div>
+    </div>
+    <div class="foto">
+      <button class="giro" id="giro" type="button" aria-pressed="false" aria-label="Dar vuelta la foto: ver la otra recibida">
+        <span class="cara frente"><img src="assets/foto-grafico.webp" alt="Pili con el cartel de su recibida de Diseñadora Gráfica" width="880" height="1100"></span>
+        <span class="cara dorso"><img src="assets/foto-multimedial.webp" alt="Pili con el cartel de su recibida de Diseñadora Multimedia" width="880" height="1100"></span>
+        <span class="capa frente" id="capa-frente" aria-hidden="true"></span>
+        <span class="capa dorso" id="capa-dorso" aria-hidden="true"></span>
+      </button>
+    </div>
+  </section>
+
+  <section class="areas" aria-label="Áreas de diseño">
+    <a class="area" href="proyectos.html#/proyectos/grafico" data-ir="grafico">
+      <span class="flecha" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h16M13 5l7 7-7 7"/></svg></span>
+      <h2>Diseño<br>Gráfico</h2>
+      <i class="f sol" aria-hidden="true"></i>
+    </a>
+    <a class="area" href="proyectos.html#/proyectos/multimedia" data-ir="multimedia">
+      <span class="flecha" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h16M13 5l7 7-7 7"/></svg></span>
+      <h2>Diseño<br>Multimedial</h2>
+      <i class="f flor" aria-hidden="true"></i>
+    </a>
+  </section>
+
+  <div class="banda" id="banda" aria-hidden="true"><div class="pista"></div></div>
+
+  <section class="proyectos" id="proyectos" aria-label="Proyectos">
+    <div class="pr-cab">
+      <h2><span>Proyectos</span></h2>
+      <div class="filtros" role="group" aria-label="Filtrar proyectos">
+        <button data-f="todos" aria-pressed="true">Todos</button>
+        <button data-f="grafico" aria-pressed="false">Gráfico</button>
+        <button data-f="multimedia" aria-pressed="false">Multimedial</button>
+      </div>
+    </div>
+    <div class="reb" id="grilla"></div>
+    <div class="visor" id="visor" role="dialog" aria-modal="true" aria-label="Proyecto">
+      <div class="caja"><button class="x" id="cerrar">Cerrar</button><div class="img" id="vimg"></div><div class="vtx"><h3 id="vt"></h3><p id="vd"></p><p class="vr" id="vr"></p><div id="vs"></div></div></div>
+    </div>
+  </section>
+
+  <section class="contacto" id="contacto">
+    <div class="adornos" aria-hidden="true">
+      <span class="adorno a1" data-p="1.1"><i class="f flor" data-m="giro"></i></span>
+      <span class="adorno a2" data-p="-.8"><i class="f circulo" data-m="flota"></i></span>
+      <span class="adorno a3" data-p="1.4"><i class="f trebol" data-m="mece"></i></span>
+      <span class="adorno a4" data-p="-1.2"><i class="f corazon" data-m="late"></i></span>
+      <span class="adorno a5" data-p=".7"><i class="f sol" data-m="scroll"></i></span>
+      <span class="adorno a6" data-p="-.6"><i class="f ojo" data-m="parpadea"></i></span>
+      <span class="adorno a8" data-p="-1.3"><i class="f ondas" data-m="desliza"></i></span>
+      <span class="adorno a7" data-p="1"><i class="f arco" data-m="rebota"></i></span>
+    </div>
+    <div class="tarjeta">
+      <div class="texto">
+        <h2>¿Trabajamos<br>juntos?</h2>
+        <p class="bajada">Si te interesa mi perfil, escribime. Me encanta sumarme a equipos y proyectos nuevos.</p>
+      </div>
+      <ul class="datos-c">
+        <li><span>Mail</span><a href="mailto:pilarmarino22@gmail.com">pilarmarino22@gmail.com</a></li>
+        <li><span>Teléfono</span><a href="tel:+5491150541879">+54 11 5054-1879</a></li>
+        <li><b>Buenos Aires, Argentina</b></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+
+<footer>
+  <div class="pie">
+    <p>Pili Marino</p>
+    <a href="#inicio">Volver arriba</a>
+  </div>
+</footer>
+
+<script src="assets/gsap.min.js"></script>
+<script src="assets/ScrollTrigger.min.js"></script>
+<script src="datos.js"></script>
+<script src="main.js"></script>
+<script src="menu.js"></script>
+<script src="cursor.js"></script>
+</body>
+</html>
