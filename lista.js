@@ -23,8 +23,9 @@ const grid=$('#grid');
 grid.innerHTML=PROY.map(p=>`<article class="it" id="it-${p.slug}" data-t="${p.tipo}"><a href="${HREFP(p)}"><div class="im"><img src="${p.img}" alt="${esc(p.titulo)}" loading="lazy"></div><div class="fo"><b>${esc(p.titulo)}</b><span class="pls">${p.tipo!=='multimedia'?'<span class="pill">Gráfico</span>':''}${p.tipo!=='grafico'?'<span class="pill m">Multimedial</span>':''}</span></div><p class="de">${esc(p.detalle)}</p></a></article>`).join('');
 $$('.it').forEach(it=>{
   const slug=it.id.slice(3),fs=FOTOS[slug]||[],im=$('.im',it);let k=0,tm=0,cargado=false;
-  const ir=n=>{if(n===k)return;k=n;const nu=new Image();nu.src=fs[k];nu.alt='';nu.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0';
-    const poner=()=>{im.appendChild(nu);gsap.fromTo(nu,{opacity:0,scale:1.07},{opacity:1,scale:1,duration:1.2,ease:'power2.out',onComplete:()=>{[...$$('img',im)].forEach(x=>{if(x!==nu)x.remove()})}})};
+  let ult=0;
+  const ir=n=>{if(n===k)return;k=n;const mi=++ult;const nu=new Image();nu.src=fs[k];nu.alt='';nu.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0';
+    const poner=()=>{if(mi!==ult)return;im.appendChild(nu);gsap.fromTo(nu,{opacity:0,scale:1.07},{opacity:1,scale:1,duration:1.2,ease:'power2.out',onComplete:()=>{if(mi!==ult)return;[...$$('img',im)].forEach(x=>{if(x!==nu)x.remove()})}})};
     nu.decode?nu.decode().then(poner,poner):poner()};
   it.addEventListener('pointerenter',e=>{if(e.pointerType==='touch'||reduce||fs.length<2)return;
     if(!cargado){fs.forEach(s=>{const i=new Image();i.src=s});cargado=true}
